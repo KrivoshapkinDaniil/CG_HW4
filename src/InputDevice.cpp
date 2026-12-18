@@ -11,13 +11,13 @@ namespace gfw
     {
         RAWINPUTDEVICE rid[2]{};
 
-        // Mouse
+
         rid[0].usUsagePage = 0x01;
         rid[0].usUsage = 0x02;
         rid[0].dwFlags = 0;
         rid[0].hwndTarget = m_hWnd;
 
-        // Keyboard
+
         rid[1].usUsagePage = 0x01;
         rid[1].usUsage = 0x06;
         rid[1].dwFlags = 0;
@@ -145,3 +145,4 @@ namespace gfw
         return m_keys.count(key) > 0;
     }
 }
+

@@ -42,3 +42,4 @@ namespace gfw
         m_totalTime = static_cast<double>(m_currTime - m_baseTime) * m_secondsPerCount;
     }
 }
+

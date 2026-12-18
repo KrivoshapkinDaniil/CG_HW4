@@ -85,3 +85,4 @@ namespace gfw
         bool m_isConstantBuffer = false;
     };
 }
+

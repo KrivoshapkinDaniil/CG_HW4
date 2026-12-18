@@ -179,7 +179,7 @@ namespace gfw
                         std::string texStr = Trim(rest);
                         if (!texStr.empty())
                         {
-                            // Skip optional flags like "-s 2 2 1" if present
+
                             if (texStr[0] == '-')
                             {
                                 std::istringstream optStream(texStr);
@@ -220,7 +220,7 @@ namespace gfw
 
         const std::filesystem::path objDir = filePath.parent_path();
 
-        // Index 0 is always the default fallback material
+
         outMesh.Materials.push_back(MaterialData{ "Default", baseColor, 32.0f, {} });
         std::unordered_map<std::string, int> materialMap;
         materialMap.emplace("Default", 0);
@@ -363,7 +363,7 @@ namespace gfw
             }
         }
 
-        // Flatten per-material index lists into contiguous Indices + Submeshes
+
         for (size_t matIdx = 0; matIdx < perMaterialIndices.size(); ++matIdx)
         {
             const auto& matIndices = perMaterialIndices[matIdx];
@@ -387,7 +387,7 @@ namespace gfw
             return false;
         }
 
-        // Compute area-weighted smooth normals if any vertex is missing a normal
+
         if (hasAnyMissingNormal)
         {
             std::vector<Vector3> accumulatedNormals(outMesh.Vertices.size(), Vector3::Zero);
@@ -424,7 +424,7 @@ namespace gfw
             }
         }
 
-        // Center at origin and normalize scale so max extent equals 1.8
+
         Vector3 minPt(FLT_MAX, FLT_MAX, FLT_MAX);
         Vector3 maxPt(-FLT_MAX, -FLT_MAX, -FLT_MAX);
         for (const Vertex& v : outMesh.Vertices)
@@ -451,3 +451,4 @@ namespace gfw
         return true;
     }
 }
+

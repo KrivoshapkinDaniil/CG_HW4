@@ -15,7 +15,7 @@ namespace gfw
     {
         UINT Width = 0;
         UINT Height = 0;
-        std::vector<uint8_t> Pixels; // 4 bytes per pixel (RGBA8)
+        std::vector<uint8_t> Pixels;
     };
 
     class TextureLoader
@@ -25,3 +25,4 @@ namespace gfw
         static ImageData CreateSolidColor(uint8_t r, uint8_t g, uint8_t b, uint8_t a);
     };
 }
+

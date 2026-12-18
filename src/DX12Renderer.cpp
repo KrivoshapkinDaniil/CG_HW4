@@ -257,15 +257,15 @@ namespace gfw
     void DX12Renderer::CreateRootSignature()
     {
         CD3DX12_DESCRIPTOR_RANGE srvRange{};
-        srvRange.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0); // t0
+        srvRange.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0);
 
         CD3DX12_ROOT_PARAMETER rootParams[3]{};
-        rootParams[0].InitAsConstantBufferView(0); // b0: SceneConstants
-        rootParams[1].InitAsConstants(8, 1, 0, D3D12_SHADER_VISIBILITY_PIXEL); // b1: MaterialConstants
-        rootParams[2].InitAsDescriptorTable(1, &srvRange, D3D12_SHADER_VISIBILITY_PIXEL); // t0: DiffuseMap
+        rootParams[0].InitAsConstantBufferView(0);
+        rootParams[1].InitAsConstants(8, 1, 0, D3D12_SHADER_VISIBILITY_PIXEL);
+        rootParams[2].InitAsDescriptorTable(1, &srvRange, D3D12_SHADER_VISIBILITY_PIXEL);
 
         CD3DX12_STATIC_SAMPLER_DESC staticSampler(
-            0, // s0
+            0,
             D3D12_FILTER_ANISOTROPIC,
             D3D12_TEXTURE_ADDRESS_MODE_WRAP,
             D3D12_TEXTURE_ADDRESS_MODE_WRAP,
@@ -397,37 +397,37 @@ namespace gfw
         MeshData mesh;
         mesh.Vertices =
         {
-            // Front (+Z)
+
             { { -0.5f, -0.5f,  0.5f }, {  0.0f,  0.0f,  1.0f }, frontCol, { 0.0f, 1.0f } },
             { { -0.5f,  0.5f,  0.5f }, {  0.0f,  0.0f,  1.0f }, frontCol, { 0.0f, 0.0f } },
             { {  0.5f,  0.5f,  0.5f }, {  0.0f,  0.0f,  1.0f }, frontCol, { 1.0f, 0.0f } },
             { {  0.5f, -0.5f,  0.5f }, {  0.0f,  0.0f,  1.0f }, frontCol, { 1.0f, 1.0f } },
 
-            // Back (-Z)
+
             { {  0.5f, -0.5f, -0.5f }, {  0.0f,  0.0f, -1.0f }, backCol, { 0.0f, 1.0f } },
             { {  0.5f,  0.5f, -0.5f }, {  0.0f,  0.0f, -1.0f }, backCol, { 0.0f, 0.0f } },
             { { -0.5f,  0.5f, -0.5f }, {  0.0f,  0.0f, -1.0f }, backCol, { 1.0f, 0.0f } },
             { { -0.5f, -0.5f, -0.5f }, {  0.0f,  0.0f, -1.0f }, backCol, { 1.0f, 1.0f } },
 
-            // Top (+Y)
+
             { { -0.5f,  0.5f,  0.5f }, {  0.0f,  1.0f,  0.0f }, topCol, { 0.0f, 1.0f } },
             { { -0.5f,  0.5f, -0.5f }, {  0.0f,  1.0f,  0.0f }, topCol, { 0.0f, 0.0f } },
             { {  0.5f,  0.5f, -0.5f }, {  0.0f,  1.0f,  0.0f }, topCol, { 1.0f, 0.0f } },
             { {  0.5f,  0.5f,  0.5f }, {  0.0f,  1.0f,  0.0f }, topCol, { 1.0f, 1.0f } },
 
-            // Bottom (-Y)
+
             { { -0.5f, -0.5f, -0.5f }, {  0.0f, -1.0f,  0.0f }, bottomCol, { 0.0f, 1.0f } },
             { { -0.5f, -0.5f,  0.5f }, {  0.0f, -1.0f,  0.0f }, bottomCol, { 0.0f, 0.0f } },
             { {  0.5f, -0.5f,  0.5f }, {  0.0f, -1.0f,  0.0f }, bottomCol, { 1.0f, 0.0f } },
             { {  0.5f, -0.5f, -0.5f }, {  0.0f, -1.0f,  0.0f }, bottomCol, { 1.0f, 1.0f } },
 
-            // Right (+X)
+
             { {  0.5f, -0.5f,  0.5f }, {  1.0f,  0.0f,  0.0f }, rightCol, { 0.0f, 1.0f } },
             { {  0.5f,  0.5f,  0.5f }, {  1.0f,  0.0f,  0.0f }, rightCol, { 0.0f, 0.0f } },
             { {  0.5f,  0.5f, -0.5f }, {  1.0f,  0.0f,  0.0f }, rightCol, { 1.0f, 0.0f } },
             { {  0.5f, -0.5f, -0.5f }, {  1.0f,  0.0f,  0.0f }, rightCol, { 1.0f, 1.0f } },
 
-            // Left (-X)
+
             { { -0.5f, -0.5f, -0.5f }, { -1.0f,  0.0f,  0.0f }, leftCol, { 0.0f, 1.0f } },
             { { -0.5f,  0.5f, -0.5f }, { -1.0f,  0.0f,  0.0f }, leftCol, { 0.0f, 0.0f } },
             { { -0.5f,  0.5f,  0.5f }, { -1.0f,  0.0f,  0.0f }, leftCol, { 1.0f, 0.0f } },
@@ -436,12 +436,12 @@ namespace gfw
 
         mesh.Indices =
         {
-             0,  3,  2,   0,  2,  1, // Front
-             4,  7,  6,   4,  6,  5, // Back
-             8, 11, 10,   8, 10,  9, // Top
-            12, 15, 14,  12, 14, 13, // Bottom
-            16, 19, 18,  16, 18, 17, // Right
-            20, 23, 22,  20, 22, 21  // Left
+             0,  3,  2,   0,  2,  1,
+             4,  7,  6,   4,  6,  5,
+             8, 11, 10,   8, 10,  9,
+            12, 15, 14,  12, 14, 13,
+            16, 19, 18,  16, 18, 17,
+            20, 23, 22,  20, 22, 21
         };
 
         mesh.Materials = { MaterialData{ "CubeMat", Vector4(1.0f, 1.0f, 1.0f, 1.0f), 32.0f, {} } };
@@ -691,14 +691,14 @@ namespace gfw
             m_cubePitch += 0.4f * dt;
         }
 
-        // Keyboard cube / camera controls
+
         const float rotSpeed = 1.8f;
         if (input.IsKeyDown(Keys::Left) || input.IsKeyDown(Keys::A))  m_cameraYaw -= rotSpeed * dt;
         if (input.IsKeyDown(Keys::Right) || input.IsKeyDown(Keys::D)) m_cameraYaw += rotSpeed * dt;
         if (input.IsKeyDown(Keys::Up) || input.IsKeyDown(Keys::W))    m_cameraPitch += rotSpeed * dt;
         if (input.IsKeyDown(Keys::Down) || input.IsKeyDown(Keys::S))  m_cameraPitch -= rotSpeed * dt;
 
-        // Mouse drag orbit (Left button)
+
         if (input.IsKeyDown(Keys::LeftButton))
         {
             m_cameraYaw -= input.MouseOffset.x * 0.005f;
@@ -850,3 +850,4 @@ namespace gfw
         m_fenceValues[m_frameIndex] = currentFenceValue + 1;
     }
 }
+

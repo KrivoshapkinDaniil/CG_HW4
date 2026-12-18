@@ -150,3 +150,4 @@ namespace gfw
         return DefWindowProcW(hWnd, msg, wParam, lParam);
     }
 }
+

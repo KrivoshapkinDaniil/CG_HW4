@@ -31,16 +31,16 @@ namespace gfw
         DirectX::SimpleMath::Matrix Projection;
         DirectX::SimpleMath::Matrix WorldInvTranspose;
 
-        DirectX::SimpleMath::Vector4 LightDirection; // xyz = dir, w = unused
-        DirectX::SimpleMath::Vector4 LightColor;     // rgb = color, a = intensity
-        DirectX::SimpleMath::Vector4 AmbientColor;   // rgb = ambient, a = unused
-        DirectX::SimpleMath::Vector4 CameraPosition; // xyz = pos, w = shininess
+        DirectX::SimpleMath::Vector4 LightDirection;
+        DirectX::SimpleMath::Vector4 LightColor;
+        DirectX::SimpleMath::Vector4 AmbientColor;
+        DirectX::SimpleMath::Vector4 CameraPosition;
     };
 
     struct MaterialConstants
     {
-        DirectX::SimpleMath::Vector4 Diffuse; // rgb = Kd, a = alpha
-        DirectX::SimpleMath::Vector4 Params;  // x = shininess
+        DirectX::SimpleMath::Vector4 Diffuse;
+        DirectX::SimpleMath::Vector4 Params;
     };
 
     class DX12Renderer
@@ -95,7 +95,7 @@ namespace gfw
         D3D12_VIEWPORT m_viewport{};
         D3D12_RECT m_scissorRect{};
 
-        // Core DX12 objects
+
         Microsoft::WRL::ComPtr<IDXGIFactory4> m_factory;
         Microsoft::WRL::ComPtr<ID3D12Device> m_device;
         Microsoft::WRL::ComPtr<ID3D12CommandQueue> m_commandQueue;
@@ -112,13 +112,13 @@ namespace gfw
         UINT m_rtvDescriptorSize = 0;
         UINT m_srvDescriptorSize = 0;
 
-        // Synchronization
+
         UINT m_frameIndex = 0;
         Microsoft::WRL::ComPtr<ID3D12Fence> m_fence;
         std::array<UINT64, FrameCount> m_fenceValues{};
         HANDLE m_fenceEvent = nullptr;
 
-        // Pipeline & Geometry
+
         Microsoft::WRL::ComPtr<ID3D12RootSignature> m_rootSignature;
         Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pipelineState;
 
@@ -137,7 +137,7 @@ namespace gfw
 
         std::unique_ptr<UploadBuffer<SceneConstants>> m_sceneCB;
 
-        // Scene state
+
         float m_cubeYaw = 0.0f;
         float m_cubePitch = 0.0f;
         float m_cameraDistance = 4.0f;
@@ -149,3 +149,4 @@ namespace gfw
         std::wstring m_loadedModelName = L"Cube";
     };
 }
+

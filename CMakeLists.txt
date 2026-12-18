@@ -50,7 +50,6 @@ target_link_libraries(CG2026_HW4 PRIVATE
     ole32
 )
 
-# Copy shaders and models next to the executable after build
 add_custom_command(TARGET CG2026_HW4 POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/shaders"

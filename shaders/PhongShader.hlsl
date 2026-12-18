@@ -5,16 +5,16 @@ cbuffer SceneConstants : register(b0)
     row_major float4x4 Projection;
     row_major float4x4 WorldInvTranspose;
 
-    float4 LightDirection; // xyz = direction, w = unused
-    float4 LightColor;     // rgb = color, a = intensity
-    float4 AmbientColor;   // rgb = ambient color
-    float4 CameraPosition; // xyz = camera pos, w = default shininess
+    float4 LightDirection;
+    float4 LightColor;
+    float4 AmbientColor;
+    float4 CameraPosition;
 };
 
 cbuffer MaterialConstants : register(b1)
 {
-    float4 MaterialDiffuse; // rgb = Kd, a = alpha
-    float4 MaterialParams;  // x = shininess
+    float4 MaterialDiffuse;
+    float4 MaterialParams;
 };
 
 Texture2D gDiffuseMap : register(t0);
@@ -63,14 +63,14 @@ float4 PSMain(PSInput input) : SV_TARGET
     float4 texColor = gDiffuseMap.Sample(gSampler, input.TexCoord);
     float3 baseColor = texColor.rgb * input.Color.rgb * MaterialDiffuse.rgb;
 
-    // Ambient
+
     float3 ambient = AmbientColor.rgb * baseColor;
 
-    // Diffuse (Lambert)
+
     float diff = max(dot(N, L), 0.0f);
     float3 diffuse = diff * LightColor.rgb * LightColor.a * baseColor;
 
-    // Specular (Phong)
+
     float shininess = max(MaterialParams.x, 1.0f);
     float spec = (diff > 0.0f)
         ? pow(max(dot(V, R), 0.0f), shininess)
@@ -80,3 +80,4 @@ float4 PSMain(PSInput input) : SV_TARGET
     float3 finalColor = saturate(ambient + diffuse + specular);
     return float4(finalColor, input.Color.a * MaterialDiffuse.a * texColor.a);
 }
+

@@ -69,7 +69,7 @@ static std::filesystem::path ResolveModelPath(const std::filesystem::path& exeDi
         return found;
     }
 
-    // Fallback to source-tree models/ when running from build/Debug without re-copying
+
     if (auto found = FindFirstObjInDirectory(exeDir / L".." / L".." / L"models"); !found.empty())
     {
         return found;
@@ -135,3 +135,4 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int nCmdShow)
 
     return 0;
 }
+

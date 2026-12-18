@@ -1,84 +1,3 @@
-/*
-DOCUMENTATION
-
-// CONFIG
-
-Override default asset
-#define DELEGATE_ASSERT(expression, ...)
-
-Override default static_assert
-#define DELEGATE_STATIC_ASSERT(expression, msg)
-
-Set inline allocator size (default: 32)
-#define DELEGATE_INLINE_ALLOCATION_SIZE
-
-Reassign allocation functions:
-Delegates::SetAllocationCallbacks(allocFunction, freeFunc);
-
-
-// USAGE
-
-## Classes ##
-- ```Delegate<RetVal, Args>```
-- ```MulticastDelegate<Args>```
-
-## Features ##
-- Support for:
-	- Static/Global methods
-	- Member functions
-	- Lambda's
-	- std::shared_ptr
-- Delegate object is allocated inline if it is under 32 bytes
-- Add payload to delegate during bind-time
-- Move operations enable optimization
-
-## Example Usage ##
-
-### Delegate ###
-
-Delegate<int, float> del;
-del.BindLambda([](float a, int payload)
-{
-	std::cout << "Lambda delegate parameter: " << a << std::endl;
-	std::cout << "Lambda delegate payload: " << payload << std::endl;
-	return 10;
-}, 50);
-std::cout << "Lambda delegate return value: " << del.Execute(20) << std::endl;
-
-Output:
-Lambda delegate parameter: 20
-Lambda delegate payload: 50
-Lambda delegate return value: 10
-
-### MulticastDelegate ###
-
-struct Foo
-{
-	void Bar(float a, int payload)
-	{
-		std::cout << "Raw delegate parameter: " << a << std::endl;
-		std::cout << "Raw delegate payload: " << payload << std::endl;
-	}
-};
-MulticastDelegate<float> del;
-del.AddLambda([](float a, int payload)
-{
-	std::cout << "Lambda delegate parameter: " << a << std::endl;
-	std::cout << "Lambda delegate payload: " << payload << std::endl;
-}, 90);
-
-Foo foo;
-del.AddRaw(&foo, &Foo::Bar, 10);
-del.Broadcast(20);
-
-Output:
-Lambda delegate parameter: 20
-Lambda delegate payload: 90
-Raw delegate parameter: 20
-Raw delegate payload: 10
-
-*/
-
 #ifndef CPP_DELEGATES
 #define CPP_DELEGATES
 
@@ -89,9 +8,6 @@ Raw delegate payload: 10
 
 #include "Exports.h"
 
-///////////////////////////////////////////////////////////////
-//////////////////// DEFINES SECTION //////////////////////////
-///////////////////////////////////////////////////////////////
 
 #ifndef DELEGATE_ASSERT
 #include <assert.h>
@@ -106,8 +22,7 @@ Raw delegate payload: 10
 #endif
 #endif
 
-//The allocation size of delegate data.
-//Delegates larger than this will be heap allocated.
+
 #ifndef DELEGATE_INLINE_ALLOCATION_SIZE
 #define DELEGATE_INLINE_ALLOCATION_SIZE 32
 #endif
@@ -132,14 +47,11 @@ private: \
 	using MulticastDelegate::Remove; \
 };
 
-///////////////////////////////////////////////////////////////
-/////////////////// INTERNAL SECTION //////////////////////////
-///////////////////////////////////////////////////////////////
 
 #if __cplusplus >= 201703L
 #define NO_DISCARD [[nodiscard]]
 #else
-#define NO_DISCARD		
+#define NO_DISCARD
 #endif
 
 namespace _DelegatesInteral
@@ -188,7 +100,7 @@ public:
 	virtual const void* GetOwner() const { return nullptr; }
 };
 
-//Base type for delegates
+
 template<typename RetVal, typename... Args>
 class IDelegate : public IDelegateBase
 {
@@ -329,8 +241,7 @@ private:
 	std::tuple<Args2...> m_Payload;
 };
 
-//A handle to a delegate used for a multicast delegate
-//Static ID so that every handle is unique
+
 class DelegateHandle
 {
 public:
@@ -339,7 +250,7 @@ public:
 	{
 	}
 
-	explicit DelegateHandle(bool /*generateId*/) noexcept
+	explicit DelegateHandle(bool ) noexcept
 		: m_Id(GetNewID())
 	{
 	}
@@ -406,20 +317,20 @@ template<size_t MaxStackSize>
 class InlineAllocator
 {
 public:
-	//Constructor
+
 	constexpr InlineAllocator() noexcept
 		: m_Size(0)
 	{
 		DELEGATE_STATIC_ASSERT(MaxStackSize > sizeof(void*), "MaxStackSize is smaller or equal to the size of a pointer. This will make the use of an InlineAllocator pointless. Please increase the MaxStackSize.");
 	}
 
-	//Destructor
+
 	~InlineAllocator() noexcept
 	{
 		Free();
 	}
 
-	//Copy constructor
+
 	InlineAllocator(const InlineAllocator& other)
 		: m_Size(0)
 	{
@@ -430,7 +341,7 @@ public:
 		m_Size = other.m_Size;
 	}
 
-	//Copy assignment operator
+
 	InlineAllocator& operator=(const InlineAllocator& other)
 	{
 		if (other.HasAllocation())
@@ -441,7 +352,7 @@ public:
 		return *this;
 	}
 
-	//Move constructor
+
 	InlineAllocator(InlineAllocator&& other) noexcept
 		: m_Size(other.m_Size)
 	{
@@ -456,7 +367,7 @@ public:
 		}
 	}
 
-	//Move assignment operator
+
 	InlineAllocator& operator=(InlineAllocator&& other) noexcept
 	{
 		Free();
@@ -473,8 +384,7 @@ public:
 		return *this;
 	}
 
-	//Allocate memory of given size
-	//If the size is over the predefined threshold, it will be allocated on the heap
+
 	void* Allocate(const size_t size)
 	{
 		if (m_Size != size)
@@ -490,7 +400,7 @@ public:
 		return (void*)Buffer;
 	}
 
-	//Free the allocated memory
+
 	void Free()
 	{
 		if (m_Size > MaxStackSize)
@@ -500,7 +410,7 @@ public:
 		m_Size = 0;
 	}
 
-	//Return the allocated memory either on the stack or on the heap
+
 	void* GetAllocation() const
 	{
 		if (HasAllocation())
@@ -529,8 +439,8 @@ public:
 	}
 
 private:
-	//If the allocation is smaller than the threshold, Buffer is used
-	//Otherwise pPtr is used together with a separate dynamic allocation
+
+
 	union
 	{
 		char Buffer[MaxStackSize];
@@ -542,25 +452,25 @@ private:
 class DelegateBase
 {
 public:
-	//Default constructor
+
 	constexpr DelegateBase() noexcept
 		: m_Allocator()
 	{
 	}
 
-	//Default destructor
+
 	virtual ~DelegateBase() noexcept
 	{
 		Release();
 	}
 
-	//Copy contructor
+
 	DelegateBase(const DelegateBase& other)
 		: m_Allocator(other.m_Allocator)
 	{
 	}
 
-	//Copy assignment operator
+
 	DelegateBase& operator=(const DelegateBase& other)
 	{
 		Release();
@@ -568,13 +478,13 @@ public:
 		return *this;
 	}
 
-	//Move constructor
+
 	DelegateBase(DelegateBase&& other) noexcept
 		: m_Allocator(std::move(other.m_Allocator))
 	{
 	}
 
-	//Move assignment operator
+
 	DelegateBase& operator=(DelegateBase&& other) noexcept
 	{
 		Release();
@@ -582,9 +492,7 @@ public:
 		return *this;
 	}
 
-	//Gets the owner of the deletage
-	//Only valid for SPDelegate and RawDelegate.
-	//Otherwise returns nullptr by default
+
 	const void* GetOwner() const
 	{
 		if (m_Allocator.HasAllocation())
@@ -599,8 +507,7 @@ public:
 		return m_Allocator.GetSize();
 	}
 
-	//Clear the bound delegate if it is bound to the given object.
-	//Ignored when pObject is a nullptr
+
 	void ClearIfBoundTo(void* pObject)
 	{
 		if (pObject != nullptr && IsBoundTo(pObject))
@@ -609,13 +516,13 @@ public:
 		}
 	}
 
-	//Clear the bound delegate if it exists
+
 	void Clear()
 	{
 		Release();
 	}
 
-	//If the allocator has a size, it means it's bound to something
+
 	bool IsBound() const
 	{
 		return m_Allocator.HasAllocation();
@@ -645,13 +552,11 @@ protected:
 		return static_cast<IDelegateBase*>(m_Allocator.GetAllocation());
 	}
 
-	//Allocator for the delegate itself.
-	//Delegate gets allocated when its is smaller or equal than 64 bytes in size.
-	//Can be changed by preference
+
 	InlineAllocator<DELEGATE_INLINE_ALLOCATION_SIZE> m_Allocator;
 };
 
-//Delegate that can be bound to by just ONE object
+
 template<typename RetVal, typename... Args>
 class Delegate : public DelegateBase
 {
@@ -664,7 +569,7 @@ private:
 public:
 	using IDelegateT = IDelegate<RetVal, Args...>;
 
-	//Create delegate using member function
+
 	template<typename T, typename... Args2>
 	NO_DISCARD static Delegate CreateRaw(T* pObj, NonConstMemberFunction<T, Args2...> pFunction, Args2... args)
 	{
@@ -681,7 +586,7 @@ public:
 		return handler;
 	}
 
-	//Create delegate using global/static function
+
 	template<typename... Args2>
 	NO_DISCARD static Delegate CreateStatic(RetVal(*pFunction)(Args..., Args2...), Args2... args)
 	{
@@ -690,7 +595,7 @@ public:
 		return handler;
 	}
 
-	//Create delegate using std::shared_ptr
+
 	template<typename T, typename... Args2>
 	NO_DISCARD static Delegate CreateSP(const std::shared_ptr<T>& pObject, NonConstMemberFunction<T, Args2...> pFunction, Args2... args)
 	{
@@ -707,7 +612,7 @@ public:
 		return handler;
 	}
 
-	//Create delegate using a lambda
+
 	template<typename TLambda, typename... Args2>
 	NO_DISCARD static Delegate CreateLambda(TLambda&& lambda, Args2... args)
 	{
@@ -716,7 +621,7 @@ public:
 		return handler;
 	}
 
-	//Bind a member function
+
 	template<typename T, typename... Args2>
 	void BindRaw(T* pObject, NonConstMemberFunction<T, Args2...> pFunction, Args2&&... args)
 	{
@@ -730,21 +635,21 @@ public:
 		*this = CreateRaw<T, Args2... >(pObject, pFunction, std::forward<Args2>(args)...);
 	}
 
-	//Bind a static/global function
+
 	template<typename... Args2>
 	void BindStatic(RetVal(*pFunction)(Args..., Args2...), Args2&&... args)
 	{
 		*this = CreateStatic<Args2... >(pFunction, std::forward<Args2>(args)...);
 	}
 
-	//Bind a lambda
+
 	template<typename LambdaType, typename... Args2>
 	void BindLambda(LambdaType&& lambda, Args2&&... args)
 	{
 		*this = CreateLambda<LambdaType, Args2... >(std::forward<LambdaType>(lambda), std::forward<Args2>(args)...);
 	}
 
-	//Bind a member function with a shared_ptr object
+
 	template<typename T, typename... Args2>
 	void BindSP(std::shared_ptr<T> pObject, NonConstMemberFunction<T, Args2...> pFunction, Args2&&... args)
 	{
@@ -758,7 +663,7 @@ public:
 		*this = CreateSP<T, Args2... >(pObject, pFunction, std::forward<Args2>(args)...);
 	}
 
-	//Execute the delegate with the given parameters
+
 	RetVal Execute(Args... args) const
 	{
 		DELEGATE_ASSERT(m_Allocator.HasAllocation(), "Delegate is not bound");
@@ -791,7 +696,7 @@ public:
 	virtual ~MulticastDelegateBase() = default;
 };
 
-//Delegate that can be bound to by MULTIPLE objects
+
 template<typename... Args>
 class MulticastDelegate : public MulticastDelegateBase
 {
@@ -813,29 +718,29 @@ private:
 	using NonConstMemberFunction = typename _DelegatesInteral::MemberFunction<false, T, void, Args..., Args2...>::Type;
 
 public:
-	//Default constructor
+
 	constexpr MulticastDelegate()
 		: m_Locks(0)
 	{
 	}
 
-	//Default destructor
+
 	~MulticastDelegate() noexcept = default;
 
-	//Default copy constructor
+
 	MulticastDelegate(const MulticastDelegate& other) = default;
 
-	//Defaul copy assignment operator
+
 	MulticastDelegate& operator=(const MulticastDelegate& other) = default;
 
-	//Move constructor
+
 	MulticastDelegate(MulticastDelegate&& other) noexcept
 		: m_Events(std::move(other.m_Events)),
 		m_Locks(std::move(other.m_Locks))
 	{
 	}
 
-	//Move assignment operator
+
 	MulticastDelegate& operator=(MulticastDelegate&& other) noexcept
 	{
 		m_Events = std::move(other.m_Events);
@@ -843,13 +748,13 @@ public:
 		return *this;
 	}
 
-	//Add delegate with the += operator
+
 	DelegateHandle operator+=(DelegateT&& handler) noexcept
 	{
 		return Add(std::forward<DelegateT>(handler));
 	}
 
-	//Remove a delegate using its DelegateHandle
+
 	bool operator-=(DelegateHandle& handle)
 	{
 		return Remove(handle);
@@ -857,7 +762,7 @@ public:
 
 	DelegateHandle Add(DelegateT&& handler) noexcept
 	{
-		//Favour an empty space over a possible array reallocation
+
 		for (size_t i = 0; i < m_Events.size(); ++i)
 		{
 			if (m_Events[i].Handle.IsValid() == false)
@@ -870,7 +775,7 @@ public:
 		return m_Events.back().Handle;
 	}
 
-	//Bind a member function
+
 	template<typename T, typename... Args2>
 	DelegateHandle AddRaw(T* pObject, NonConstMemberFunction<T, Args2...> pFunction, Args2&&... args)
 	{
@@ -883,21 +788,21 @@ public:
 		return Add(DelegateT::CreateRaw(pObject, pFunction, std::forward<Args2>(args)...));
 	}
 
-	//Bind a static/global function
+
 	template<typename... Args2>
 	DelegateHandle AddStatic(void(*pFunction)(Args..., Args2...), Args2&&... args)
 	{
 		return Add(DelegateT::CreateStatic(pFunction, std::forward<Args2>(args)...));
 	}
 
-	//Bind a lambda
+
 	template<typename LambdaType, typename... Args2>
 	DelegateHandle AddLambda(LambdaType&& lambda, Args2&&... args)
 	{
 		return Add(DelegateT::CreateLambda(std::forward<LambdaType>(lambda), std::forward<Args2>(args)...));
 	}
 
-	//Bind a member function with a shared_ptr object
+
 	template<typename T, typename... Args2>
 	DelegateHandle AddSP(std::shared_ptr<T> pObject, NonConstMemberFunction<T, Args2...> pFunction, Args2&&... args)
 	{
@@ -910,9 +815,7 @@ public:
 		return Add(DelegateT::CreateSP(pObject, pFunction, std::forward<Args2>(args)...));
 	}
 
-	//Removes all handles that are bound from a specific object
-	//Ignored when pObject is null
-	//Note: Only works on Raw and SP bindings
+
 	void RemoveObject(void* pObject)
 	{
 		if (pObject != nullptr)
@@ -935,7 +838,7 @@ public:
 		}
 	}
 
-	//Remove a function from the event list by the handle
+
 	bool Remove(DelegateHandle& handle)
 	{
 		if (handle.IsValid())
@@ -976,7 +879,7 @@ public:
 		return false;
 	}
 
-	//Remove all the functions bound to the delegate
+
 	void RemoveAll()
 	{
 		if (IsLocked())
@@ -1012,7 +915,7 @@ public:
 		}
 	}
 
-	//Execute all functions that are bound
+
 	void Broadcast(Args ...args)
 	{
 		Lock();
@@ -1039,13 +942,12 @@ private:
 
 	void Unlock()
 	{
-		//Unlock() should never be called more than Lock()!
+
 		DELEGATE_ASSERT(m_Locks > 0);
 		--m_Locks;
 	}
 
-	//Returns true is the delegate is currently broadcasting
-	//If this is true, the order of the array should not be changed otherwise this causes undefined behaviour
+
 	bool IsLocked() const
 	{
 		return m_Locks > 0;
@@ -1056,3 +958,4 @@ private:
 };
 
 #endif
+

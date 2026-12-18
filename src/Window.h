@@ -50,3 +50,4 @@ namespace gfw
         ResizeCallback m_onResize;
     };
 }
+
