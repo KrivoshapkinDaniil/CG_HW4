@@ -1,0 +1,8 @@
+build/
+out/
+.vs/
+*.user
+*.suo
+*.blend
+*.blend1
+DEFENSE_GUIDE.md

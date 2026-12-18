@@ -1,0 +1,198 @@
+﻿# Blender 5.2.1 LTS MTL File: 'JacksonDM.blend'
+# www.blender.org
+
+newmtl Fretboardwood
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd textures/TCom_Wood_Ebonized_512_albedo.png
+map_Bump -s 2 2 1 -bm 1.000000 textures/TCom_Wood_Ebonized_512_normal.png
+
+newmtl Material.001
+Ns 471.095062
+Ka 0.886364 0.886364 0.886364
+Kd 0.000000 0.021552 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Bump -bm 0.500000 textures/Metal046B_2K-JPG_NormalDX.png
+
+newmtl Material.003
+Ns 868.284790
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl black.001
+Ns 87.293396
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl guitarFinish
+Ns 883.855835
+Ka 1.000000 1.000000 1.000000
+Kd 0.007881 0.007881 0.007881
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl guitarFinish2
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800063 0.677986 0.380061
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl headstockLogo
+map_Kd textures/jacksonHeadstock.png
+Ns 1000.000000
+Ka 0.463636 0.463636 0.463636
+Kd 0.327243 0.327243 0.327243
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl inlay
+map_Kd textures/TCom_Obsidian_1K_albedo.tif.png
+Ns 1000.000000
+Ka 0.040909 0.040909 0.040909
+Kd 0.327243 0.327243 0.327243
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl metal
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.065774 0.065774 0.065774
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_refl textures/TexturesCom_Metal_SteelBrushed_1K_metallic.png
+
+newmtl metal.004
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.065774 0.065774 0.065774
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_refl textures/TexturesCom_Metal_SteelBrushed_1K_metallic.tif_1.png
+
+newmtl metal1
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.021068 0.020644 0.019404
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Bump -bm 0.300000 textures/DefaultMaterial_Normal.jpg.png
+
+newmtl metal2
+map_Kd textures/DefaultMaterial_BaseColor.jpg.png
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800071 0.741967 0.383405
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Bump -bm 0.300000 textures/DefaultMaterial_Normal.jpg.png
+
+newmtl metal2.001
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd textures/TexturesCom_Metal_SteelBrushed_1K_albedo.png
+map_refl textures/TexturesCom_Metal_SteelBrushed_1K_metallic.tif.png
+
+newmtl pickupFabric
+Ns 39.999996
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump -bm 1.000000 textures/fabric_pattern_07_nor_gl_2k.png
+
+newmtl pickupLogo
+map_Kd textures/1435400225-25623100.png
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl plastic
+Ns 676.880127
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl standPlastic
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.014497 0.014497 0.014497
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Bump -s 0.5 0.5 1 -bm 1.000000 textures/Plastic018A_2K-JPG_NormalGL.png
+
+newmtl string.001
+map_Kd textures/TexturesCom_Rope_SteelCable_512_albedo.tif.png
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump -s 100 1063.2998 1 -bm 0.900000 textures/TexturesCom_Rope_SteelCable_512_normal.tif.png
+
